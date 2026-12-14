@@ -104,3 +104,9 @@ html,body{max-width:100%}img,svg,video{max-width:100%}
   .sec{padding-inline:clamp(.9rem,4.5vw,1.6rem)}
   .fam,.fam .side{width:100%;margin-inline:auto}
 }
+
+/* ===== calendar button ===== */
+.cal-btn{display:inline-flex;flex-direction:column;align-items:center;gap:.1rem;margin-top:1.2rem;line-height:1.15}
+.cal-ml{font:700 1.25rem var(--ml)}.cal-btn small{font:700 .95rem var(--hand);opacity:.9}
+
+.std{pointer-events:none}

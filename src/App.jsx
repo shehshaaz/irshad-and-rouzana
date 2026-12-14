@@ -5,6 +5,8 @@ import POSES from './poses.js';
 gsap.registerPlugin(ScrollTrigger);
 const reduce=typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lenis=null;
+const calLink=()=>{const d0=C.dateISO.slice(0,10).replace(/-/g,'');const n=new Date(C.dateISO.slice(0,10)+'T00:00:00Z');n.setUTCDate(n.getUTCDate()+1);const d1=n.toISOString().slice(0,10).replace(/-/g,'');
+  const e=encodeURIComponent;return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${e('Nikah: '+C.groom+' & '+C.bride)}&dates=${d0}/${d1}&details=${e(C.nikkahTime+' ('+C.timeLabel+'). '+C.receptionLabel+'.')}&location=${e(C.venueName+', '+C.venueAddress)}`};
 
 const HEART="M50 85C10 55 5 30 25 18c12-7 22 0 25 10 3-10 13-17 25-10 20 12 15 37-25 67z";
 const Heart=({s=40,r=0,style,fill})=><svg className="doodle" viewBox="0 0 100 100" width={s} style={{transform:`rotate(${r}deg)`,...style}}><path className="draw" d={HEART} fill={fill||'none'} stroke="#a3132b" strokeWidth="3.5" strokeLinejoin="round"/></svg>;
@@ -123,7 +125,8 @@ const Nikkah=()=><section className="sec lined"><Torn fill="#efe3c6"/>
     <h2 className="nk" data-write>നിക്കാഹ്</h2>
     <div className="timewrap"><span className="time" data-write>{C.nikkahTime}</span>
       <svg viewBox="0 0 400 120" preserveAspectRatio="none"><path className="draw" d="M14 62C6 22 110 6 200 8s190 14 188 54-100 52-188 50S22 100 14 62z" fill="none" stroke="#a3132b" strokeWidth="3.5" strokeLinecap="round"/></svg></div>
-    <p className="nk-d">{C.dateLabel}</p><p className="nk-d">{C.venueName}</p><p className="sm">{C.timeLabel}</p></div>
+    <p className="nk-d">{C.dateLabel}</p><p className="nk-d">{C.venueName}</p><p className="sm">{C.timeLabel}</p>
+    <a className="btn cal-btn" href={calLink()} target="_blank" rel="noreferrer"><span className="cal-ml">മറക്കാതിരിക്കാൻ</span><small>Add to Google Calendar</small></a></div>
   </Page></section>;
 
 function Count(){
@@ -141,7 +144,7 @@ function SaveDate(){
       <div className="cal" data-reveal><h4>{d.toLocaleString('en',{month:'long',year:'numeric'})}</h4>
         <div className="grid">{'SMTWTFS'.split('').map((x,i)=><em key={i}>{x}</em>)}
           {cells.map((c,i)=><span key={i} className={c===d.getDate()?'on':''}>{c}{c===d.getDate()&&<svg viewBox="0 0 80 80"><path className="draw" d="M40 6C16 4 4 26 8 46s26 30 44 24 26-30 18-48S52 4 30 10" fill="none" stroke="#a3132b" strokeWidth="4" strokeLinecap="round"/></svg>}</span>)}</div>
-        <p className="note">↖ ഈ ദിവസം!</p></div>
+        </div>
       <Count/>
     </Page></section>}
 
